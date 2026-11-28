@@ -1,3 +1,8 @@
-from django.shortcuts import render
+from rest_framework import generics
+from .models import Trip
+from .serializer import TripSerializer
 
-# Create your views here.
+
+class TripList(generics.ListAPIView):
+    queryset = Trip.objects.all()
+    serializer_class = TripSerializer
