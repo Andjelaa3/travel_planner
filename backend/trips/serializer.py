@@ -1,8 +1,14 @@
 from rest_framework import serializers
 from .models import Trip
+from .models import Activity
 
 
 class TripSerializer(serializers.ModelSerializer):
     class Meta:
         model = Trip
         fields = ['id','destination', 'start_date','end_date','budget', ]
+
+class ActivitySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Activity
+        fields = ['id','trip','category','date','time','title','location','cost']
