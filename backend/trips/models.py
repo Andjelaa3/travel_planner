@@ -33,6 +33,28 @@ class Activity(models.Model):
 
     class Meta:
       verbose_name_plural = 'activities'
+      ordering =['date','time']
 
     def __str__(self):
         return self.title
+
+
+class PackingItem(models.Model):
+
+    class Category(models.TextChoices):
+        DOCUMENTS = 'documents', 'DOCUMENTS'
+        CLOTHES = 'clothes', 'CLOTHES'
+        ELECTRONICS = 'electronics', 'ELECTRONICS'
+        TOILETRIES = 'toiletries', 'TOILETRIES'
+
+    trip = models.ForeignKey(Trip, on_delete=models.CASCADE, related_name='packing_items')
+    name=models.CharField(max_length=100)
+    category = models.CharField(choices=Category.choices,max_length=20)
+    quantity = models.PositiveIntegerField(default=1)
+    is_packed=models.BooleanField(default=False)
+
+    class Meta:
+        verbose_name_plural = 'packing items'
+
+    def __str__(self):
+        return self.name
