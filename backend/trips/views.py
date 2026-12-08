@@ -1,6 +1,6 @@
 from rest_framework import generics
-from .models import Trip, Activity, PackingItem
-from .serializer import TripSerializer, ActivitySerializer, PackingItemSerializer
+from .models import Trip, Activity, PackingItem, Expense
+from .serializer import TripSerializer, ActivitySerializer, PackingItemSerializer, ExpenseSerializer
 
 
 class TripList(generics.ListCreateAPIView):
@@ -45,3 +45,20 @@ class TripPackingList(generics.ListAPIView):
 
     def get_queryset(self):
         return PackingItem.objects.filter(trip=self.kwargs['pk'])
+
+
+class ExpenseList(generics.ListCreateAPIView):
+    queryset = Expense.objects.all()
+    serializer_class = ExpenseSerializer
+
+
+class ExpenseDetail(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Expense.objects.all()
+    serializer_class = ExpenseSerializer
+
+
+class TripExpenseList(generics.ListAPIView):
+    serializer_class = ExpenseSerializer
+
+    def get_queryset(self):
+        return Expense.objects.filter(trip=self.kwargs['pk'])

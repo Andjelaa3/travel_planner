@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Trip, Activity, PackingItem
+from .models import Trip, Activity, PackingItem, Expense
 
 
 
@@ -18,3 +18,8 @@ class PackingItemSerializer(serializers.ModelSerializer):
     class Meta:
         model = PackingItem
         fields = ['id','trip','category','name','quantity','is_packed']
+
+class ExpenseSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Expense
+        fields = ['id','trip','title','description','amount']
