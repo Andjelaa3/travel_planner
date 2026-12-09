@@ -7,10 +7,11 @@ class TripSerializer(serializers.ModelSerializer):
     packing_total = serializers.SerializerMethodField()
     packed_count = serializers.SerializerMethodField()
     total_spent=serializers.SerializerMethodField()
+    remaining=serializers.SerializerMethodField()
     class Meta:
         model = Trip
         fields = ['id', 'destination', 'start_date', 'end_date', 'budget', 'duration_days', 'packing_total',
-                  'packed_count','total_spent']
+                  'packed_count','total_spent','remaining']
 
 
     def validate(self, data):
@@ -41,6 +42,8 @@ class TripSerializer(serializers.ModelSerializer):
         total = obj.expenses.aggregate(total=Sum('amount'))['total']
         return total or 0
 
+    def get_remaining(self, obj):
+        return obj.budget - self.get_total_spent(obj)
 class ActivitySerializer(serializers.ModelSerializer):
     class Meta:
         model = Activity
