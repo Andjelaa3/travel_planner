@@ -1,11 +1,17 @@
 from rest_framework import serializers
 from .models import Trip, Activity, PackingItem, Expense
-
+from django.db.models import Sum
 
 class TripSerializer(serializers.ModelSerializer):
+    duration_days = serializers.SerializerMethodField()
+    packing_total = serializers.SerializerMethodField()
+    packed_count = serializers.SerializerMethodField()
+    total_spent=serializers.SerializerMethodField()
     class Meta:
         model = Trip
-        fields = ['id', 'destination', 'start_date', 'end_date', 'budget', ]
+        fields = ['id', 'destination', 'start_date', 'end_date', 'budget', 'duration_days', 'packing_total',
+                  'packed_count','total_spent']
+
 
     def validate(self, data):
         start = data.get('start_date')
@@ -20,7 +26,20 @@ class TripSerializer(serializers.ModelSerializer):
         return data
 
 
+    def get_duration_days(self, obj):
+        return (obj.end_date - obj.start_date).days + 1
 
+
+    def get_packing_total(self, obj):
+        return obj.packing_items.count()
+
+
+    def get_packed_count(self, obj):
+        return obj.packing_items.filter(is_packed=True).count()
+
+    def get_total_spent(self, obj):
+        total = obj.expenses.aggregate(total=Sum('amount'))['total']
+        return total or 0
 
 class ActivitySerializer(serializers.ModelSerializer):
     class Meta:
