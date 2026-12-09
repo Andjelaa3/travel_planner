@@ -4,13 +4,20 @@ from .serializer import TripSerializer, ActivitySerializer, PackingItemSerialize
 
 
 class TripList(generics.ListCreateAPIView):
-    queryset = Trip.objects.all()
     serializer_class = TripSerializer
+
+    def get_queryset(self):
+        return Trip.objects.filter(owner=self.request.user)
+
+    def perform_create(self, serializer):
+        serializer.save(owner=self.request.user)
 
 
 class TripDetail(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Trip.objects.all()
     serializer_class = TripSerializer
+
+    def get_queryset(self):
+        return Trip.objects.filter(owner=self.request.user)
 
 
 class ActivityList(generics.ListCreateAPIView):
