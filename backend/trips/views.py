@@ -21,51 +21,63 @@ class TripDetail(generics.RetrieveUpdateDestroyAPIView):
 
 
 class ActivityList(generics.ListCreateAPIView):
-    queryset = Activity.objects.all()
     serializer_class = ActivitySerializer
+
+    def get_queryset(self):
+        return Activity.objects.filter(trip__owner=self.request.user)
 
 
 class ActivityDetail(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Activity.objects.all()
     serializer_class = ActivitySerializer
+
+    def get_queryset(self):
+        return Activity.objects.filter(trip__owner=self.request.user)
 
 
 class TripActivityList(generics.ListAPIView):
     serializer_class = ActivitySerializer
 
     def get_queryset(self):
-        return Activity.objects.filter(trip=self.kwargs['pk'])
+        return Activity.objects.filter(trip=self.kwargs['pk'], trip__owner=self.request.user)
 
 
 class PackingItemList(generics.ListCreateAPIView):
-    queryset = PackingItem.objects.all()
     serializer_class = PackingItemSerializer
+
+    def get_queryset(self):
+        return Activity.objects.filter(trip__owner=self.request.user)
 
 
 class PackingItemDetail(generics.RetrieveUpdateDestroyAPIView):
-    queryset = PackingItem.objects.all()
     serializer_class = PackingItemSerializer
+
+    def get_queryset(self):
+        return Activity.objects.filter(trip__owner=self.request.user)
 
 
 class TripPackingList(generics.ListAPIView):
     serializer_class = PackingItemSerializer
 
     def get_queryset(self):
-        return PackingItem.objects.filter(trip=self.kwargs['pk'])
+        return PackingItem.objects.filter(trip=self.kwargs['pk'], trip__owner=self.request.user)
 
 
 class ExpenseList(generics.ListCreateAPIView):
-    queryset = Expense.objects.all()
     serializer_class = ExpenseSerializer
+
+    def get_queryset(self):
+        return Expense.objects.filter(trip__owner=self.request.user)
 
 
 class ExpenseDetail(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Expense.objects.all()
     serializer_class = ExpenseSerializer
+
+    def get_queryset(self):
+        return Expense.objects.filter(trip__owner=self.request.user)
 
 
 class TripExpenseList(generics.ListAPIView):
     serializer_class = ExpenseSerializer
 
     def get_queryset(self):
-        return Expense.objects.filter(trip=self.kwargs['pk'])
+        return Expense.objects.filter(trip=self.kwargs['pk'], trip__owner=self.request.user)

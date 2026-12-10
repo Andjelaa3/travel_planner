@@ -2,17 +2,18 @@ from rest_framework import serializers
 from .models import Trip, Activity, PackingItem, Expense
 from django.db.models import Sum
 
+
 class TripSerializer(serializers.ModelSerializer):
     duration_days = serializers.SerializerMethodField()
     packing_total = serializers.SerializerMethodField()
     packed_count = serializers.SerializerMethodField()
-    total_spent=serializers.SerializerMethodField()
-    remaining=serializers.SerializerMethodField()
+    total_spent = serializers.SerializerMethodField()
+    remaining = serializers.SerializerMethodField()
+
     class Meta:
         model = Trip
         fields = ['id', 'destination', 'start_date', 'end_date', 'budget', 'duration_days', 'packing_total',
-                  'packed_count','total_spent','remaining']
-
+                  'packed_count', 'total_spent', 'remaining']
 
     def validate(self, data):
         start = data.get('start_date')
@@ -26,14 +27,11 @@ class TripSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError('End date must be after start date.')
         return data
 
-
     def get_duration_days(self, obj):
         return (obj.end_date - obj.start_date).days + 1
 
-
     def get_packing_total(self, obj):
         return obj.packing_items.count()
-
 
     def get_packed_count(self, obj):
         return obj.packing_items.filter(is_packed=True).count()
@@ -44,18 +42,36 @@ class TripSerializer(serializers.ModelSerializer):
 
     def get_remaining(self, obj):
         return obj.budget - self.get_total_spent(obj)
+
+
 class ActivitySerializer(serializers.ModelSerializer):
     class Meta:
         model = Activity
-        fields = ['id','trip','category','date','time','title','location','cost']
+        fields = ['id', 'trip', 'category', 'date', 'time', 'title', 'location', 'cost']
+
+    def validate_trip(self, trip):
+        if trip.owner != self.context['request'].user:
+            raise serializers.ValidationError('You can only add to your own trip')
+        return trip
 
 
 class PackingItemSerializer(serializers.ModelSerializer):
     class Meta:
         model = PackingItem
-        fields = ['id','trip','category','name','quantity','is_packed']
+        fields = ['id', 'trip', 'category', 'name', 'quantity', 'is_packed']
+
+    def validate_trip(self, trip):
+        if trip.owner != self.context['request'].user:
+            raise serializers.ValidationError('You can only add to your own trip')
+        return trip
+
 
 class ExpenseSerializer(serializers.ModelSerializer):
     class Meta:
         model = Expense
-        fields = ['id','trip','title','description','amount']
+        fields = ['id', 'trip', 'title', 'description', 'amount']
+
+    def validate_trip(self, trip):
+        if trip.owner != self.context['request'].user:
+            raise serializers.ValidationError('You can only add to your own trip')
+        return trip
