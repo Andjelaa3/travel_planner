@@ -4,11 +4,14 @@ from django.conf import settings
 
 # Create your models here.
 class Trip(models.Model):
-    owner=models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE,related_name='trips')
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='trips')
     destination = models.CharField(max_length=100)
     start_date = models.DateField()
     end_date = models.DateField()
     budget = models.DecimalField(max_digits=10, decimal_places=2)
+
+    class Meta:
+        ordering = ['start_date']
 
     def __str__(self):
         return self.destination

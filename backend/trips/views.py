@@ -1,3 +1,6 @@
+from re import search
+
+from django.utils import timezone
 from rest_framework import generics
 from .models import Trip, Activity, PackingItem, Expense
 from .serializer import TripSerializer, ActivitySerializer, PackingItemSerializer, ExpenseSerializer
@@ -7,7 +10,19 @@ class TripList(generics.ListCreateAPIView):
     serializer_class = TripSerializer
 
     def get_queryset(self):
-        return Trip.objects.filter(owner=self.request.user)
+        trips = Trip.objects.filter(owner=self.request.user)
+        status = self.request.query_params.get('status')
+        today = timezone.localdate()
+        if status == 'upcoming':
+            trips = trips.filter(end_date__gte=today)
+        elif status == 'past':
+            trips = trips.filter(end_date__lt=today)
+
+        search = self.request.query_params.get('search')
+        if search:
+            trips = trips.filter(destination__icontains=search)
+
+        return trips
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
