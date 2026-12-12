@@ -1,6 +1,8 @@
 from rest_framework import serializers
 from .models import Trip, Activity, PackingItem, Expense
 from django.db.models import Sum
+from django.utils import timezone
+
 
 
 class TripSerializer(serializers.ModelSerializer):
@@ -9,11 +11,11 @@ class TripSerializer(serializers.ModelSerializer):
     packed_count = serializers.SerializerMethodField()
     total_spent = serializers.SerializerMethodField()
     remaining = serializers.SerializerMethodField()
-
+    days_until=serializers.SerializerMethodField()
     class Meta:
         model = Trip
         fields = ['id', 'destination', 'start_date', 'end_date', 'budget', 'duration_days', 'packing_total',
-                  'packed_count', 'total_spent', 'remaining']
+                  'packed_count', 'total_spent', 'remaining','days_until']
 
     def validate(self, data):
         start = data.get('start_date')
@@ -42,6 +44,9 @@ class TripSerializer(serializers.ModelSerializer):
 
     def get_remaining(self, obj):
         return obj.budget - self.get_total_spent(obj)
+
+    def get_days_until(self, obj):
+        return (obj.start_date - timezone.localdate()).days
 
 
 class ActivitySerializer(serializers.ModelSerializer):
