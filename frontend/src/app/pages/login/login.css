@@ -3,6 +3,7 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
+  gap:80px;
 }
 
 .login {
@@ -10,11 +11,13 @@
   margin: 0;
   text-align: center;
   font-family: 'Poppins', sans-serif;
+  flex-shrink: 0;
 }
 
 .logo{
   display: block;
   width: 240px;
+  margin: 0 auto -30px;
   position: relative;
   left: 14px;
 }
@@ -115,4 +118,8 @@ button:hover {
   color: #8E6BC9;
   font-weight: 600;
   text-decoration: none;
+}
+
+.illustration{
+  width: 520px;
 }
