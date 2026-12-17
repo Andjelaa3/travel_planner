@@ -1,13 +1,13 @@
-<img class="illustration" src="login-illustration.png"  alt="Pink suitcase and paper plane" />
+<img class="illustration" src="login-illustration.png" alt="Pink suitcase and paper plane" />
 <div class="login">
   <img class="logo" src="ango-logo.png" alt="Logo">
   <h1> Hey, traveler! </h1>
   <p class="subtitle"> Log in to your plans. </p>
-  <form>
-    <input class="field" type="text" placeholder="Username" />
-    <input class="field" type="password" placeholder="Password" />
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <input class="field" type="text" placeholder="Username" formControlName="username" />
+    <input class="field" type="password" placeholder="Password" formControlName="password" />
     <label class="remember">
-      <input type="checkbox" />
+      <input type="checkbox" formControlName="rememberMe" />
       Remember me
     </label>
     <button type="submit">Login</button>

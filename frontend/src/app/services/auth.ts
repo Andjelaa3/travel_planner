@@ -1,0 +1,13 @@
+import { Service, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+
+@Service()
+export class Auth {
+  private http = inject(HttpClient);
+  login(username: string, password: string) {
+    return this.http.post<{ token: string }>('http://localhost:8000/api/login/', {
+      username,
+      password,
+    });
+  }
+}
