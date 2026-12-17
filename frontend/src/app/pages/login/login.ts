@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormControl } from '@angular/forms';
 import { Auth } from '../../services/auth';
-
+import {Router} from '@angular/router';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -11,6 +11,7 @@ import { Auth } from '../../services/auth';
 })
 export class Login {
   private auth = inject(Auth);
+  private  router=inject(Router);
   loginForm = new FormGroup({
     username: new FormControl(''),
     password: new FormControl(''),
@@ -22,12 +23,12 @@ export class Login {
     const password = this.loginForm.value.password ?? '';
     this.auth.login(username, password).subscribe({
       next: (response) => {
-        console.log('Login successful! Token:', response.token);
+        this.auth.saveToken(response.token, this.loginForm.value.rememberMe ?? false);
+        this.router.navigate(['/home']);
       },
       error: (err) => {
         console.log('Login failed:', err);
       },
     });
-
   }
 }

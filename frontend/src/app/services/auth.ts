@@ -10,4 +10,11 @@ export class Auth {
       password,
     });
   }
+  saveToken(token: string, remember: boolean) {
+    if (remember) {
+      localStorage.setItem('token', token);
+    } else {
+      sessionStorage.setItem('token', token);
+    }
+  }
 }
