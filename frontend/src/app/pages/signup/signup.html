@@ -1,0 +1,15 @@
+<img class="illustration" src="login-illustration.png" alt="Pink suitcase and paper plane" />
+<div class="login">
+  <img class="logo" src="ango-logo.png" alt="Logo">
+  <h1> Hey, traveler! </h1>
+  <p class="subtitle"> Create your account. </p>
+  <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+    <input class="field" type="text" placeholder="Username" formControlName="username" />
+    <input class="field" type="email" placeholder="Email" formControlName="email" />
+    <input class="field" type="password" placeholder="Password" formControlName="password" />
+    <input class="field" type="password" placeholder="Confirm password" formControlName="password2" />
+    <button type="submit">Sign up</button>
+  </form>
+  <p class="signup"> Already have an account? <a routerLink="/login"> Log in! </a></p>
+</div>
+

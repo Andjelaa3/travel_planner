@@ -130,6 +130,8 @@ button:hover {
 
 .illustration{
   width: 520px;
+  position: relative;
+  top: 80px;
 }
 
 .error {

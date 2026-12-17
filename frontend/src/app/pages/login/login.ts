@@ -2,9 +2,10 @@ import { Component, inject,signal } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormControl } from '@angular/forms';
 import { Auth } from '../../services/auth';
 import {Router} from '@angular/router';
+import {RouterLink} from '@angular/router';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,RouterLink],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',

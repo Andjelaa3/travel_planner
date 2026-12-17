@@ -17,4 +17,12 @@ export class Auth {
       sessionStorage.setItem('token', token);
     }
   }
+  signup(username: string, email: string, password: string, password2: string) {
+    return this.http.post('http://localhost:8000/api/register/', {
+      username,
+      email,
+      password,
+      password2,
+    });
+  }
 }

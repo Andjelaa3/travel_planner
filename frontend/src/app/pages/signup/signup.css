@@ -1,0 +1,109 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  gap:160px;
+}
+
+.login {
+  width: 480px;
+  margin: 0;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  flex-shrink: 0;
+}
+
+.logo{
+  display: block;
+  width: 342px;
+  margin: 0 auto -33px;
+  position: relative;
+  left: 25px;
+}
+h1 {
+  font-size: 60px;
+  font-weight: 400;
+  letter-spacing: -2.25px;
+  margin-bottom: 16px;
+  font-family: 'Philosopher', serif;
+  margin-top: 0;
+}
+
+.subtitle {
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: -1.4px;
+  margin: 0 0 28px;
+}
+.subtitle::after {
+  content: '';
+  display: block;
+  width: 184px;
+  margin: 11px auto 0;
+  border-top: 1px solid #B9A6E0;
+
+}
+.field {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border: none;
+  border-bottom: 1px solid #CFCFCF;
+  background-color: white;
+  box-shadow: 0 4px 12px rgba(142, 107, 201, 0.15);
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.field:focus {
+  outline: 2px solid #8E6BC9;
+}
+
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  font-family: inherit;
+  margin-top: 8px;
+}
+
+button:hover {
+  background-color: #7A57B8;
+}
+
+.signup {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #555555;
+}
+
+.signup a {
+  color: #8E6BC9;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.illustration{
+  width: 520px;
+  position: relative;
+  top: 80px;
+}
+
+.error {
+  color: #6A44B0;
+  background-color: #EDE4FA;
+  border-left: 4px solid #8E6BC9;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 4px;
+}
