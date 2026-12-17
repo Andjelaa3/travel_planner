@@ -131,3 +131,15 @@ button:hover {
 .illustration{
   width: 520px;
 }
+
+.error {
+  color: #6A44B0;
+  background-color: #EDE4FA;
+  border-left: 4px solid #8E6BC9;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 4px;
+}
